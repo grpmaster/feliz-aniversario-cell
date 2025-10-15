@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz aniversário meu amor!!! ❤️</title>
+  <style>
+    :root {
+      --accent: #ff4b6e;
+      --bg1: #ff9aa2;
+      --bg2: #ffdde1;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial;
+    }
+    body {
+      background: radial-gradient(1000px 600px at 10% 20%, rgba(255, 255, 255, 0.08), transparent),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      color: #111;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff0f4, #fff0f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #2d1f2f9b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .panel h2 {
+      color: #ff2f6b;
+      margin-bottom: 8px;
+    }
+    .typing {
+      font-size: 1rem;
+      line-height: 1.5;
+      min-height: 80px;
+      color: #230b1b;
+      white-space: pre-wrap;
+    }
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .aside {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-small {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet {
+      background: white;
+      width: 90%;
+      max-width: 320px;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .sheet h3 {
+      color: var(--accent);
+    }
+    .cursor {
+      display: inline-block;
+      background: var(--accent);
+      width: 8px;
+      height: 16px;
+      margin-left: 4px;
+      border-radius: 2px;
+      vertical-align: bottom;
+      animation: blink 0.9s steps(2, end) infinite;
+    }
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+    footer {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #3b22302a;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">💘</div>
+      <div>
+        <h1>Feliz aniversário!!</h1>
+        <div class="subtitle">Um presente digital feito com carinho — Especialmente para você 💖</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="panel">
+        <h2>Para você, meu amor</h2>
+        <div class="typing" id="typed"></div>
+        <div class="controls">
+          <button class="btn" id="openLetter">📜 Ler carta especial</button>
+          <button class="btn" id="surpriseBtn">✨ Surpresa</button>
+        </div>
+      </main>
+
+      <aside class="aside">
+        <div class="card-small">
+          <strong>Galeria</strong>
+          <div class="gallery" id="gallery">
+            <img src="imagens/foto 1.jpeg" alt="foto1" data-large="https://via.placeholder.com/600">
+            <img src="imagens/foto 2.jpeg" alt="foto2" data-large="https://via.placeholder.com/600">
+          </div>
+        </div>
+        <div class="card-small">
+          <strong>Eu te amooo!!</strong>
+          <p>Feliz aniversário, meu amor!</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Feito com amor • De: Gustavo • Para: Maria Lúcia
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="sheet">
+      <h3>Carta do coração</h3>
+      <div id="letter" style="white-space: pre-wrap; color: #2b1b2b;"></div>
+      <div style="margin-top:12px; text-align:right;">
+        <button class="btn" id="closeModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const typedText = [
+      "Amor, hoje é um dos dias mais especiais do ano: o dia em que você chegou ao mundo para torná-lo muito mais bonito — e a minha vida muito mais feliz. 🥰✨",
+      "Quero te desejar tudo de melhor: saúde, paz, sucesso, muitos sonhos realizados e, principalmente, muito amor (de preferência o meu, todos os dias 😘).",
+      "Obrigada por ser essa pessoa incrível, que me inspira, me faz sorrir e que eu tenho a sorte de chamar de minha namorada. 💕",
+      "Feliz aniversário, meu amor!! Que a vida continue nos presenteando com muitos momentos juntos. 🎂🎉",
+      "Eu te amo! ❤️ ❤️"
+    ];
+    const letterText = `Meu amor,\n\nHoje é o seu dia, mas quem comemora sou eu por ter o privilégio de caminhar ao seu lado, de te chamar de “minha” e de te ver crescer, brilhar e encantar o mundo com esse jeitinho único que só você tem.Que neste novo ciclo, você viva tudo o que sonha, conquiste tudo o que deseja e seja feliz como nunca foi. E que eu esteja ao seu lado, te apoiando, te amando e cuidando como você merece.\n\nObrigado por existir, por ser exatamente quem você é, e por transformar minha vida com a sua presença.\n\n— Com amor`;
+
+    const typedEl = document.getElementById('typed');
+    let tIndex = 0, charIdx = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+
+    function typeLoop(){
+      const full = typedText[tIndex];
+      if (charIdx <= full.length) {
+        typedEl.textContent = full.slice(0, charIdx);
+        if (!typedEl.contains(cursor)) typedEl.appendChild(cursor);
+        charIdx++;
+        setTimeout(typeLoop, 40);
+      } else {
+        setTimeout(deleteLoop, 800);
+      }
+    }
+    function deleteLoop(){
+      if (charIdx > 0) {
+        charIdx--;
+        typedEl.textContent = typedText[tIndex].slice(0, charIdx);
+        if (!typedEl.contains(cursor)) typedEl.appendChild(cursor);
+        setTimeout(deleteLoop, 20);
+      } else {
+        tIndex = (tIndex + 1) % typedText.length;
+        setTimeout(typeLoop, 200);
+      }
+    }
+    typeLoop();
+
+    const openLetterBtn = document.getElementById('openLetter');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    openLetterBtn.addEventListener('click', () => {
+      modal.classList.add('open');
+      let i = 0;
+      function write() {
+        if (i <= letterText.length) {
+          document.getElementById('letter').textContent = letterText.slice(0, i);
+          i++;
+          setTimeout(write, 20);
+        }
+      }
+      write();
+    });
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    const gallery = document.getElementById('gallery');
+    gallery.addEventListener('click', e => {
+      if (e.target.tagName === 'IMG') {
+        const src = e.target.dataset.large || e.target.src;
+        modal.classList.add('open');
+        document.getElementById('letter').innerHTML = `<div style="text-align:center;"><img src="${src}" style="max-width:100%; border-radius:8px;"></div>`;
+      }
+    });
+  </script>
+</body>
+</html>
